@@ -5,5 +5,7 @@ services:
             - "80:80"
             - "443:443"
         volumes:
-            - ../mysite/mysite.com:/usr/nginx/html/mysite.com
-            - /var/lib/docker/volumes/certs:/etc/letsencrypt
+            - ../mysite/mysite.com:/usr/share/nginx/html/mysite.com
+            - certs:/etc/letsencrypt
+volumes:
+    certs:

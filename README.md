@@ -8,17 +8,19 @@ Example docker based deployment of a static site with TLS (Let's Encrypt) encryp
 - Bash Shell: Shell scripts to automate builds and running of dependencies for deployment  
   
 ### Steps:  
->site_deploy.sh  
+>Main entrypoint script site_deploy.sh  
   
 |Step|Process|
 |----|-------|
-|1.|Docker: Volume 'certs' is created- This is the mounted persistent volume that we will hold our LetsEncrypt certificates.|
-|2a.|Docker compose: Build and run the 'web' container. This will house our frontend files. Mounted volumes: conf.d/ folder for Nginx conf files, 'certs' for LetsEncrypt certs.
-|2b.|Docker compose: Build and run 'certbot_renew' container. Mounted volumes: 'certs' for letsencrypt certs. Cron script for renewal of certbot certs.|
-|3.|Docker: Execute shell script to generate LetsEncrypt certificates inside 'web' container.|
-|4.|Docker/Bash: Copy Nginx conf folder into 'web' container. Reload Nginx to enable use of .conf files.|
-|5.|Bash: Copies Git pull cron file to the cron directory on the local machine.|
-|6.|Cron: Ensure that crond process is started.|
+|1.|Docker creates a persistent volume to hold our LetsEncrypt certificates.|
+|2.|Docker compose will mount the site static files inside Nginx directory, the certs volume from step 1, as well as run a container for renewal of certbot.|
+|3.|LetsEncrypt certificates is generated inside the 'web' container.|
+|4.|Nginx conf files are copied into the 'web' container and run.|
+|5.|Copies the cron file onto the local machine.|
+  
+### Additional options:
+- From site-deploy.sh: Ensure crond is started with systemctl whenever site-deploy.sh is run.
+- From git-renew.cron: Git commits to sync with remote repository.
   
 ### Prerequisites prior to deployment: 
 >Required files
@@ -42,26 +44,16 @@ Example docker based deployment of a static site with TLS (Let's Encrypt) encryp
 - mysite.com = your website domain
 - my@email.com = your email address
   
-### Optional commands:
-- From site-deploy.sh: Ensure crond is started with systemctl whenever site-deploy.sh is run.
-- From git-renew.cron: Git commits to sync with remote repository.
-  
 ### To use:
 >Clone this git repo to your folder  
 ```
 cd ..
-mkdir site_deploy  
-cd site_deploy  
+mkdir site-deploy  
+cd site-deploy  
 git init  
-git clone site_deploy.git  
+git clone site-deploy.git     #this repo
 bash site-deploy.sh  
 ```
-### Features:  
-- Bash Shell Scripting  
-- Docker/Docker compose  
-- Cron  
-- Letsencrypt/Certbot   
-- Nginx webserver  
   
 ### Dependencies:  
 |Directory|Dependencies|  
