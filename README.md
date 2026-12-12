@@ -14,7 +14,7 @@ A Docker based deployment of a static site with TLS (Let's Encrypt) encryption a
 |----|-------|
 |1.|Docker creates a persistent volume to hold our Let's Encrypt certificates.|
 |2.|Docker compose will mount the site static files inside Nginx directory and the certs volume from step 1.|
-|3.|LetsEncrypt certificates are generated inside the 'web' container.|
+|3.|Let's Encrypt certificates are generated inside the 'web' container.|
 |4.|Nginx conf files are copied into the 'web' container and run.|
 |5.|Copies the cron file onto the local machine that updates content via git and renews the certificate.|
   
