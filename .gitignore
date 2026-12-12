@@ -1,0 +1,12 @@
+#secrets
+certs/
+.env
+.log
+
+#docker
+docker-compose.override.yml
+
+#editor
+.DS_Store
+*.swp
+*~

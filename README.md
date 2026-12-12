@@ -13,10 +13,10 @@ Example docker based deployment of a static site with TLS (Let's Encrypt) encryp
 |Step|Process|
 |----|-------|
 |1.|Docker creates a persistent volume to hold our LetsEncrypt certificates.|
-|2.|Docker compose will mount the site static files inside Nginx directory, the certs volume from step 1, as well as run a container for renewal of certbot.|
+|2.|Docker compose will mount the site static files inside Nginx directory and the certs volume from step 1.|
 |3.|LetsEncrypt certificates is generated inside the 'web' container.|
 |4.|Nginx conf files are copied into the 'web' container and run.|
-|5.|Copies the cron file onto the local machine.|
+|5.|Copies the cron file onto the local machine that updates content via git and renews the certificate.|
   
 ### Additional options:
 - From site-deploy.sh: Ensure crond is started with systemctl whenever site-deploy.sh is run.
@@ -51,7 +51,7 @@ cd ..
 mkdir site-deploy  
 cd site-deploy  
 git init  
-git clone site-deploy.git     #this repo
+git clone #this repo
 bash site-deploy.sh  
 ```
   
