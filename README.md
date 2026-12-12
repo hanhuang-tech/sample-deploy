@@ -1,5 +1,5 @@
 # site-deploy   
-Example docker based deployment of a static site with TLS (Let's Encrypt) encryption and daily content updates via git.
+A Docker based deployment of a static site with TLS (Let's Encrypt) encryption and daily content updates via git.
   
 ### Features:
 - Certbot/Cron: Create a container to generate of LetsEncrypt certificates with certbot. This includes automatic cert renewal via Cron  
@@ -20,22 +20,22 @@ Example docker based deployment of a static site with TLS (Let's Encrypt) encryp
   
 >[!Tip]
 >Additional options:
-> From site-deploy.sh: Ensure crond is started with systemctl whenever site-deploy.sh is run.
-> From git-renew.cron: Git commits to sync with remote repository.
+- From site-deploy.sh: Ensure crond is started with systemctl whenever site-deploy.sh is run.
+- From git-renew.cron: Git commits to sync with remote repository.
   
 ### Prerequisites prior to deployment: 
->[!Important]
 >Required files
-> Add or git clone site static files to the mysite directory  
->Required packages
-> Bash
-> Nginx
-> Crontab
-> Docker
-> Certbot
+- Add or git clone site static files to the mysite directory  
+>Required Packages
+```
+Bash
+Nginx
+Crontab
+Docker
+Certbot
+```
   
 ### Production considerations:
->[!Warning]
 >These considerations should be made if deployed in production
 - Modifications of nginx conf.d/ directory should be added to .gitignore
 - certs volume (created by site-deploy.sh) should be added to .gitignore
@@ -59,10 +59,10 @@ bash site-deploy.sh
 ```
   
 ### Dependencies:  
-|Directory|Dependencies|  
-|---------|------------|   
-|mysite|mysite.com|  
-|site-deploy|docker-compose.yml, site-deploy.sh, git-renew.cron, web/|  
+|Directory|Description|Dependencies|  
+|---------|-----------|------------|  
+|mysite|Site Files|mysite.com|  
+|site-deploy|Deployment Files|docker-compose.yml, site-deploy.sh, git-renew.cron, web/|  
   
 ### Tree:  
 ```
