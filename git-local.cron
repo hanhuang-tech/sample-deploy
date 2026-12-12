@@ -1,0 +1,4 @@
+00 01 * * * echo $(date) && cd /home/user/samplesite/ && /bin/git fetch origin && /bin/git reset --hard origin/master >> /home/user/cron.log 2>&1
+01 05 * * * echo $(date) && truncate -s 100 /var/lib/docker/containers/*/*-json.log >> /home/user/cron.log 2>&1
+00 00 01 * * echo $(date) && docker exec -it sample_deploy-web-1 certbot renew >> /home/user/cron.log 2>&1
+01 00 01 * * echo $(date) && docker exec -it sample_deploy-web-1 webserver -s reload >> /home/user/cron.log 2>&1
