@@ -1,84 +1,87 @@
-# sample-deploy   
-Deploys the encrypted hht site using Docker orchestration of mounted Certbot, Shell scripts and a webserver of your choice. Automatic pull of source code from Github and renewal of TLS certificates using Cron.
+# site-deploy   
+Example docker based deployment of a static site with TLS (Let's Encrypt) encryption and daily content updates via git.
   
->Features    
-- Certbot/Cron: Create a continer to generate of Letsencrypt certificates with certbot, includes automatic cert renewal via cron  
-- Cron/Git: Git pull of frontend files into local, once a day from Github  
-- Web: Container using Webserver with reverse proxy to encrypted site sample.tech  
-- Stream editor: API Get from meta-data of origin and setting of html via environment variables     
-- Bash Shell: Scripts to automate builds and running of dependencies for deployment  
-  
-### Placeholder considerations:
-The following placeholders has been used in this repository.
-You will need to replace these to their respective usage based on deployment requirements.
-- /home/user = /home/[your_username]
-- sample.tech = [your_website].tech
-- sample_deploy.sh = [your_website]_deploy.sh
-- samplesite = [your_website]  
-- conf/ = placeholder website directory for webserver
-- Webserver | webserver = your choice of webserver
+>Features   
+- Certbot/Cron: Create a container to generate of LetsEncrypt certificates with certbot. This includes automatic cert renewal via Cron  
+- Cron/Git: Git pull of frontend files into local host, once a day to update mysite.com  
+- Web: Docker deployed container using Nginx with reverse proxy to an encrypted site  
+- Bash Shell: Shell scripts to automate builds and running of dependencies for deployment  
   
 ### Steps:  
->sample_deploy.sh  
+>site_deploy.sh  
   
 |Step|Process|
 |----|-------|
-|1.|Docker: Volume 'certs' is created- Mounted persistent volume that we will hold Letsencrypt certificates.|
-|2a.|Docker compose: Build and run the 'web' container. This will house our frontend files. Mounted volumes: conf/ folder for Webserver conf files, 'certs' for letsencrypt certs. Ports opened>
+|1.|Docker: Volume 'certs' is created- This is the mounted persistent volume that we will hold our LetsEncrypt certificates.|
+|2a.|Docker compose: Build and run the 'web' container. This will house our frontend files. Mounted volumes: conf.d/ folder for Nginx conf files, 'certs' for LetsEncrypt certs.
 |2b.|Docker compose: Build and run 'certbot_renew' container. Mounted volumes: 'certs' for letsencrypt certs. Cron script for renewal of certbot certs.|
-|3.|Docker: Execute shell script to generate letsencrypt certificates inside 'web' container.|
-|4.|Docker/Bash: Copy Webserver conf folder into 'web' container. Reload Webserver to enable use of .conf files.|
-|5.|Stream editor/Bash: API Get on meta-data of instance and stream edit environmental variables within .html files. Frontend files will need to be cloned into local ahead of time.|
-|6.|Bash: Copies Git pull cron file to local cron directory.|
-|7.|Cron: Start crond process.|
+|3.|Docker: Execute shell script to generate LetsEncrypt certificates inside 'web' container.|
+|4.|Docker/Bash: Copy Nginx conf folder into 'web' container. Reload Nginx to enable use of .conf files.|
+|5.|Bash: Copies Git pull cron file to the cron directory on the local machine.|
+|6.|Cron: Ensure that crond process is started.|
   
-### Set-up:
->Prerequisite: samplesite from git@github.com:hanhuang-tech/samplesite.git  
-```
-mkdir samplesite  
-cd samplesite  
-git init  
-git clone git@github.com:hanhuang-tech/samplesite.git  
-
-```
+### Prerequisites prior to deployment: 
+>Required files
+- Add or git clone site static files to the mysite directory  
+>Required packages
+- Bash
+- Nginx
+- Crontab
+- Docker
+- Certbot
+  
+### Production considerations:
+>These considerations should be made if deployed in production
+- Modifications of nginx conf.d/ directory should be added to .gitignore
+- certs volume (created by site-deploy.sh) should be added to .gitignore
+  
+### Placeholders:
+>The following placeholders should be replaced as directed  
+- user/ = directory of your user name
+- mysite/ = directory of your site name
+- mysite.com = your website domain
+- my@email.com = your email address
+  
+### Optional commands:
+- From site-deploy.sh: Ensure crond is started with systemctl whenever site-deploy.sh is run.
+- From git-renew.cron: Git commits to sync with remote repository.
+  
 ### To use:
->sample_deploy from git@github.com:hanhuang-tech/sample_deploy.git
+>Clone this git repo to your folder  
 ```
 cd ..
-mkdir sample_deploy  
-cd sample_deploy  
+mkdir site_deploy  
+cd site_deploy  
 git init  
-git clone git@github.com:hanhuang-tech/sample_deploy.git  
-bash sample-deploy.sh  
+git clone site_deploy.git  
+bash site-deploy.sh  
 ```
 ### Features:  
 - Bash Shell Scripting  
 - Docker/Docker compose  
 - Cron  
 - Letsencrypt/Certbot   
-- Webserver  
+- Nginx webserver  
   
 ### Dependencies:  
 |Directory|Dependencies|  
 |---------|------------|   
-|samplesite|sample.tech|  
-|sample-deploy|docker-compose.yml, sample-deploy.sh, git-local.cron, web/|  
+|mysite|mysite.com|  
+|site-deploy|docker-compose.yml, site-deploy.sh, git-renew.cron, web/|  
   
 ### Tree:  
 ```
-├── samplesite  
-│   ├── sample.tech
-│   └── README.md
-└── sample-deploy
-    ├── docker-compose.yml
-    ├── git-local.cron
-    ├── sample-deploy.sh
-    ├── LICENSE
-    ├── README.md
-    └── web
-        ├── certgen.sh
-        ├── conf
-        │   └── sample.tech.conf
-        └── Dockerfile
+site-deploy/
+├── docker-compose.yml
+├── git-renew.cron
+├── site-deploy.sh              # entry point
+├── .gitignore
+├── LICENSE
+├── README.md
+└── web/
+    ├── certgen.sh
+    ├── conf.d/
+    │   └── mysite.com.conf
+    └── Dockerfile
 ```
 

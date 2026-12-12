@@ -3,9 +3,7 @@ certbot certonly --webroot \
 --non-interactive \
 --agree-tos \
 --no-eff-email \
---cert-name sample.tech \
--m user@sample.tech \
--w /usr/webserver/ \
--d sample.tech \
--d clothingsite.sample.tech
-
+--cert-name mysite.com \
+-m my@email.com \
+-w /usr/share/nginx/html/ \
+-d mysite.com \
